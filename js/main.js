@@ -47,6 +47,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const whatsappNumbers = ["573195461334", "573506708941"];
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+    link.addEventListener("click", () => {
+      const randomNumber = whatsappNumbers[Math.floor(Math.random() * whatsappNumbers.length)];
+      const nextUrl = new URL(`https://wa.me/${randomNumber}`);
+      const originalUrl = new URL(link.href);
+
+      if (originalUrl.searchParams.has("text")) {
+        nextUrl.searchParams.set("text", originalUrl.searchParams.get("text"));
+      }
+
+      link.href = nextUrl.toString();
+    });
+  });
+
   const businessTrack = document.querySelector(".business-track");
   if (businessTrack) {
     businessTrack.innerHTML += businessTrack.innerHTML;
