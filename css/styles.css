@@ -66,6 +66,18 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{fon
 .details{max-height:0;opacity:0;overflow:hidden;color:var(--green-dark);font-size:14px;font-weight:700;transition:.35s}
 .service-card:hover .details,.service-card:focus .details,.service-card.open .details{max-height:120px;opacity:1;margin-top:15px}
 
+.benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.benefit-card{padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(20,48,29,.05)}
+.benefit-card h3{font:800 20px/1.2 Manrope;margin:0 0 10px}
+.benefit-card p{margin:0;font-size:15px;color:var(--muted)}
+
+.faq-list{max-width:900px;margin:auto;display:grid;gap:12px}
+.faq-item{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.faq-item summary{cursor:pointer;font-weight:800;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item p{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.faq-item[open]{box-shadow:var(--shadow)}
+
 .business-carousel{overflow:hidden;padding:8px 0 18px;mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent)}
 .business-track{display:flex;gap:18px;width:max-content;animation:marquee 28s linear infinite}
 .business-carousel:hover .business-track{animation-play-state:paused}
@@ -107,7 +119,16 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{fon
   .hero{padding-top:30px}.hero h1{font-size:59px}.hero-copy>p{font-size:18px}.tree-scene{min-height:390px}
   .tree-scene{display:grid;grid-template-columns:1fr;gap:10px;padding-bottom:12px;overflow:visible}.tree-scene>img{height:360px}.tree-benefit{position:relative;right:auto;top:auto!important;width:calc(100% - 24px);margin:0 12px;opacity:1;transform:none;grid-template-columns:auto 1fr}.tree-benefit.active{transform:scale(1.02)}.tree-benefit small{display:block}
   .trust-row{grid-template-columns:1fr 1fr}.section{padding:56px 0}.section-heading h2{font-size:42px}
-  .process-grid,.services-grid,.pricing-grid,.info-grid,.final-cta-grid{grid-template-columns:1fr}.payment-strip{flex-direction:column;align-items:flex-start}.card-brands{flex-wrap:wrap}.final-cta-grid{padding:38px 0}.final-cta img{height:210px}
+  .process-grid,.services-grid,.pricing-grid,.info-grid,.final-cta-grid,.benefits-grid{grid-template-columns:1fr}.payment-strip{flex-direction:column;align-items:flex-start}.card-brands{flex-wrap:wrap}
+  .final-cta{overflow:hidden}
+  .final-cta-grid{grid-template-columns:1fr;gap:18px;padding:24px 0;min-height:auto}
+  .final-cta h2{font-size:32px;line-height:1.12;margin-bottom:10px}
+  .final-cta p{font-size:16px}
+  .final-cta .button{width:100%;max-width:260px}
+  .final-cta img{height:auto;max-height:220px;object-position:center}
+  .site-footer{padding:22px 0}
+  .footer-grid{flex-direction:column;align-items:flex-start;gap:8px}
+  .footer-grid>span{font-size:14px}
 }
 
 
