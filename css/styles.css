@@ -120,15 +120,14 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{fon
   .tree-scene{display:grid;grid-template-columns:1fr;gap:10px;padding-bottom:12px;overflow:visible}.tree-scene>img{height:360px}.tree-benefit{position:relative;right:auto;top:auto!important;width:calc(100% - 24px);margin:0 12px;opacity:1;transform:none;grid-template-columns:auto 1fr}.tree-benefit.active{transform:scale(1.02)}.tree-benefit small{display:block}
   .trust-row{grid-template-columns:1fr 1fr}.section{padding:56px 0}.section-heading h2{font-size:42px}
   .process-grid,.services-grid,.pricing-grid,.info-grid,.final-cta-grid,.benefits-grid{grid-template-columns:1fr}.payment-strip{flex-direction:column;align-items:flex-start}.card-brands{flex-wrap:wrap}
-  .final-cta{overflow:hidden}
-  .final-cta-grid{grid-template-columns:1fr;gap:18px;padding:24px 0;min-height:auto}
-  .final-cta h2{font-size:32px;line-height:1.12;margin-bottom:10px}
-  .final-cta p{font-size:16px}
-  .final-cta .button{width:100%;max-width:260px}
-  .final-cta img{height:auto;max-height:220px;object-position:center}
-  .site-footer{padding:22px 0}
-  .footer-grid{flex-direction:column;align-items:flex-start;gap:8px}
-  .footer-grid>span{font-size:14px}
+  .final-cta{overflow:visible;padding:40px 0}
+  .final-cta-grid{grid-template-columns:1fr;gap:16px;min-height:auto}
+  .final-cta-grid>div{order:2}
+  .final-cta-grid>img{order:1}
+  .final-cta h2{font-size:28px;line-height:1.2;margin:0 0 8px;word-wrap:break-word;word-break:break-word}
+  .final-cta p{font-size:15px;margin:0 0 16px}
+  .final-cta .button{display:inline-flex}
+  .final-cta img{width:100%;height:200px;object-fit:cover;border-radius:16px;margin-bottom:10px}
 }
 
 
