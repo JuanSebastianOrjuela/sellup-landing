@@ -135,6 +135,11 @@ button, input, textarea, select { font: inherit; }
   background: linear-gradient(90deg, var(--green-deep), var(--yellow));
 }
 
+.logo .go {
+  margin-left: 2px;
+  color: var(--green-deep);
+}
+
 .main-nav {
   display: flex;
   align-items: center;
