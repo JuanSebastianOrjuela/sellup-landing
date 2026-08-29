@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     card.addEventListener("click", () => card.classList.toggle("is-open"));
   });
 
-  const whatsappNumbers = ["573195461334", "573506708941"];
+  const whatsappNumbers = ["573506708941", "573195461334"];
   document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
     link.addEventListener("click", () => {
       const randomNumber = whatsappNumbers[Math.floor(Math.random() * whatsappNumbers.length)];

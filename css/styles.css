@@ -322,6 +322,21 @@ button, input, textarea, select { font: inherit; }
   margin-top: 26px;
 }
 
+.hero-proof {
+  display: grid;
+  gap: 3px;
+  max-width: 520px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255,255,255,0.62);
+  box-shadow: 0 10px 22px rgba(35, 65, 42, 0.06);
+}
+
+.hero-proof strong { color: var(--green-deep); font-size: 0.88rem; }
+.hero-proof span { color: var(--muted); font-size: 0.8rem; }
+
 .meta-list {
   display: flex;
   flex-wrap: wrap;
