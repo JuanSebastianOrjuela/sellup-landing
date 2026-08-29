@@ -1,16 +1,16 @@
 
 :root {
-  --green: #67c95a;
-  --green-deep: #176c3d;
-  --green-dark: #103c28;
-  --yellow: #edbc36;
-  --orange: #e8794d;
+  --green: #5ed64c;
+  --green-deep: #079447;
+  --green-dark: #07512e;
+  --yellow: #ffc31e;
+  --orange: #f66f36;
   --cream: #fffdfa;
   --panel: #f7f1e8;
   --line: #e8dfd4;
   --ink: #18231d;
   --muted: #627066;
-  --shadow: 0 18px 50px rgba(12, 24, 48, 0.14);
+  --shadow: 0 18px 50px rgba(7, 81, 46, 0.14);
 }
 
 * { box-sizing: border-box; }
@@ -37,9 +37,9 @@ body {
   display: block;
   width: 14px;
   height: 14px;
-  border: 1px solid rgba(103, 201, 90, 0.44);
+  border: 1px solid rgba(94, 214, 76, 0.5);
   border-radius: 50%;
-  background: rgba(255, 209, 47, 0.16);
+  background: rgba(255, 195, 30, 0.18);
   box-shadow: inset 3px 3px 5px rgba(255,255,255,0.7), 0 5px 16px rgba(23,108,61,0.12);
   animation: floatBubble 16s linear infinite;
 }
@@ -101,7 +101,7 @@ button, input, textarea, select { font: inherit; }
 
 .logo {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   font-family: "Manrope", "Inter", sans-serif;
   font-weight: 800;
   letter-spacing: -0.07em;
@@ -121,14 +121,14 @@ button, input, textarea, select { font: inherit; }
   margin-left: 5px;
   color: var(--yellow);
   position: relative;
-  padding-bottom: 9px;
+  padding-bottom: 0;
 }
 
 .logo .up::after {
   content: "";
   position: absolute;
   right: 2px;
-  bottom: 0;
+  bottom: -7px;
   left: 0;
   height: 4px;
   border-radius: 999px;
@@ -263,7 +263,7 @@ button, input, textarea, select { font: inherit; }
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(120, 184, 91, 0.15);
+  background: rgba(94, 214, 76, 0.16);
   color: var(--green-deep);
   font-size: 0.7rem;
   font-weight: 800;
@@ -277,7 +277,7 @@ button, input, textarea, select { font: inherit; }
   height: 8px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 5px rgba(120, 184, 91, 0.18);
+  box-shadow: 0 0 0 5px rgba(94, 214, 76, 0.2);
 }
 
 .hero-copy h1 {
@@ -304,7 +304,7 @@ button, input, textarea, select { font: inherit; }
   width: 82%;
   height: 8px;
   border-radius: 999px;
-  background: rgba(217, 174, 66, 0.72);
+  background: rgba(255, 195, 30, 0.8);
 }
 
 .hero-copy p {
@@ -369,7 +369,7 @@ button, input, textarea, select { font: inherit; }
   right: 180px;
   top: 115px;
   background: var(--green-deep);
-  box-shadow: 0 18px 40px rgba(103, 201, 90, 0.28);
+  box-shadow: 0 18px 40px rgba(7, 148, 71, 0.3);
   animation-delay: 0.1s;
 }
 
@@ -719,7 +719,8 @@ button, input, textarea, select { font: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: linear-gradient(135deg, #173f2c 0%, #1f603d 60%, #397a4b 100%);
+  background: linear-gradient(135deg, #078b43 0%, #18ad55 56%, #5acb59 100%);
+  box-shadow: 0 24px 40px rgba(7, 148, 71, 0.2);
   color: #fff;
   border-radius: 22px;
   padding: 22px 26px;
