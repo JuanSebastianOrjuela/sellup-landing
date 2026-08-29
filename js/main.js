@@ -1,54 +1,25 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector(".main-nav");
-
-  menuButton?.addEventListener("click", () => {
-    const open = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(open));
-  });
-
-  document.querySelectorAll(".main-nav a").forEach(link => {
-    link.addEventListener("click", () => navigation.classList.remove("open"));
-  });
-
-  const benefitCards = [...document.querySelectorAll("[data-tree-benefit]")];
-  let benefitIndex = 0;
-
-  const activateBenefit = index => {
-    benefitCards.forEach((card, currentIndex) => {
-      card.classList.toggle("active", currentIndex === index);
-    });
-  };
-
-  benefitCards.forEach((card, index) => {
-    ["mouseenter", "focus", "click"].forEach(eventName => {
-      card.addEventListener(eventName, () => {
-        benefitIndex = index;
-        activateBenefit(index);
-      });
-    });
-  });
-
-  if (benefitCards.length) {
-    setInterval(() => {
-      benefitIndex = (benefitIndex + 1) % benefitCards.length;
-      activateBenefit(benefitIndex);
-    }, 2600);
+  const year = document.getElementById("year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
   }
 
-  document.querySelectorAll(".service-card").forEach(card => {
-    card.addEventListener("click", () => card.classList.toggle("open"));
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        card.classList.toggle("open");
-      }
+  const nav = document.querySelector(".main-nav");
+  const navLinks = document.querySelectorAll(".main-nav a");
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      nav?.classList.remove("open");
     });
+  });
+
+  document.querySelectorAll(".solution-card").forEach((card) => {
+    card.addEventListener("click", () => card.classList.toggle("is-open"));
   });
 
   const whatsappNumbers = ["573195461334", "573506708941"];
-  document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+  document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
     link.addEventListener("click", () => {
       const randomNumber = whatsappNumbers[Math.floor(Math.random() * whatsappNumbers.length)];
       const nextUrl = new URL(`https://wa.me/${randomNumber}`);
@@ -62,46 +33,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const businessTrack = document.querySelector(".business-track");
-  if (businessTrack) {
-    businessTrack.innerHTML += businessTrack.innerHTML;
-  }
+  const heroVisual = document.querySelector(".hero-visual");
+  if (heroVisual && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let rafId = null;
 
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        entry.target.classList.remove("is-leaving");
-      } else if (entry.boundingClientRect.top < 0) {
-        entry.target.classList.add("is-leaving");
-      } else {
-        entry.target.classList.remove("visible", "is-leaving");
+    const animateVisual = () => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const offset = Math.min(30, scrollY * 0.05);
+      heroVisual.style.transform = `translateY(${offset * -0.65}px)`;
+      rafId = null;
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(animateVisual);
       }
-    });
-  }, { threshold: [0.08, 0.24, 0.55], rootMargin: "-4% 0px -10% 0px" });
+    }, { passive: true });
 
-  document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
-
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
+    animateVisual();
+  }
 });
 
-const treeImage = document.querySelector(".tree-scene > img");
-if (treeImage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let ticking = false;
-  const updateTreeParallax = () => {
-    const scene = treeImage.parentElement;
-    const rect = scene.getBoundingClientRect();
-    const viewport = window.innerHeight || document.documentElement.clientHeight;
-    const progress = Math.max(-1, Math.min(1, (viewport / 2 - (rect.top + rect.height / 2)) / viewport));
-    treeImage.style.transform = `translateY(${progress * 14}px) scale(1.035)`;
-    ticking = false;
-  };
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      requestAnimationFrame(updateTreeParallax);
-      ticking = true;
-    }
-  }, { passive: true });
-  updateTreeParallax();
-}
