@@ -18,6 +18,32 @@ document.addEventListener("DOMContentLoaded", () => {
     card.addEventListener("click", () => card.classList.toggle("is-open"));
   });
 
+  document.querySelectorAll("[data-business-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector(".industry-track");
+    const previous = carousel.querySelector("[data-carousel-prev]");
+    const next = carousel.querySelector("[data-carousel-next]");
+    if (!track || !previous || !next) return;
+
+    const updateControls = () => {
+      previous.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+
+    const scrollByCard = (direction) => {
+      const card = track.querySelector(".industry-card");
+      if (!card) return;
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: reducedMotion ? "instant" : "smooth" });
+    };
+
+    previous.addEventListener("click", () => scrollByCard(-1));
+    next.addEventListener("click", () => scrollByCard(1));
+    track.addEventListener("scroll", updateControls, { passive: true });
+    window.addEventListener("resize", updateControls);
+    updateControls();
+  });
+
   const whatsappNumbers = ["573506708941", "573195461334"];
   document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
     link.addEventListener("click", () => {
